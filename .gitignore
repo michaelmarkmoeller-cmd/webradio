@@ -39,3 +39,4 @@ localize-logos-plan.json
 
 # Downloaded covers (lokale, ikke i git)
 Downloaded Covers/
+.env*
