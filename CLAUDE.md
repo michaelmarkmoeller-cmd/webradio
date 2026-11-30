@@ -233,10 +233,8 @@ ICY sender kun tekst — aldrig billeder. `src/utils/coverLookup.ts` → `lookup
 - Billederne hentes direkte fra Apples server (`mzstatic.com`), gemmes ikke; låseskærmen går gennem `/api/artwork`
 - Tests: `tests/tc-20.spec.ts` (27 tests, alt mockes — iTunes/Iris/Bauer/ICY via `page.route`; blankt-cover-testene genererer PNG'er (hvid/rød) i Node og serverer dem med CORS-header)
 
-## Åbne punkter pr. 08-10-2026 (næste session)
-- ~~Hurtigere titel-skift~~ — **GJORT 09-10-2026** (se "Hentefrekvens" under ICY stream-metadata; TC-21). Afventer Michaels iPhone-test
+## Åbne punkter pr. 30-11-2026 (næste session)
 - **Radio Soft + forkert cover (Aqua - Turn Back Time):** kunne ikke genskabes (Bauer og Apple giver begge Aquarium-coveret); Michael ser et "Pop Hits / Stingray Music"-cover i den store afspiller — afventer hvad der står under "Now Playing" ("Cover fra …") og om PWA'en var en gammel version
-- ~~radio SAW In The Mix 80er sender stilhed~~ — løst 13-10-2026 (se nedenfor)
 
 ## Løst: radio SAW In The Mix 80er sendte stilhed (08-10-2026, løst 13-10-2026)
 Streamen (`117-inthemix80er` hos streamabc) leverede 08-10-2026 digital stilhed (−91 dB over 72 sek., målt med ffmpeg `volumedetect`; søsterkanalerne ≈ −13 dB) — kilden, ikke en app-fejl. 13-10-2026 målt igen: −13,1 dB mean / −0,8 dB max over 20 sek. (radio SAW 80er: −13,3 dB), og Michael bekræftede lyd. `check-streams.mjs` fanger kun HTTP-status, ikke stilhed — hvis det gentager sig, mål med `ffmpeg -t 20 -i <url> -af volumedetect -f null -`.
@@ -248,9 +246,10 @@ Et `icy-name`-tjek af alle 80 stationer afslørede forkerte kanaler, som det alm
 - **80s80s Radio**: `/80s80s/`-mount sendte kun Prince → `/web/` (= "80s80s DIGITAL", hovedkanalen på 80s80s.de)
 - **90s90s Radio**: `/90s90s/`-mount var 90s00s Millennium-kanalen → `/pop/` (= "90s90s DIGITAL")
 - **R.SA Italo Disco Hits** (nedlagt, sendte 60er Oldies) → erstattet af **Disco Paradise Italo** (320 kbps, US)
-- **95.5 Charivari Italo-Hits** (død URL) → erstattet af **Italo Disco New Gen** (RMI, 320 kbps, PL)
+- **95.5 Charivari Italo-Hits** (død URL) → erstattet af **Italo Disco New Gen** (RMI, 320 kbps, PL) → **erstattet af Fantasy Italo Radio (30-11-2026)** (se nedenfor)
 - Nye: **80s80s Italo Disco Mix** (192 kbps) og **Radio Italo Disco Net** (320 kbps, HR) → 82 stationer
 - **Radio Italo Disco Net erstattet af Radio Italo4you (07-10-2026):** kilden gik ned (asurahostings proxy `/proxy/alen/` gav 502, den direkte port 8356 på samme IP gav ECONNREFUSED — serveren slukket/nedlagt). Nu **Radio Italo4you** (`https://ssl-1.radiohost.pl:8018/stream`, 256 kbps MP3, PL, sender ICY) i samme Firestore-dokument (`xO9iFsVxi5nuAD4lZFIB`), så rækkefølge og favoritter bevares. Logo `public/logos/radio-italo4you.png` (512×512: stationens eget transparente logo på mørk lilla baggrund). Script: `replace-italo-disco-net-oct2026.mjs`. Stadig 83 stationer; `check-streams.mjs` 83/83 OK
+- **Italo Disco New Gen erstattet af Fantasy Italo Radio (30-11-2026):** kilden `ams-pioneer02.dedicateware.com:2545` gik ned (ECONNREFUSED). Nu **Fantasy Italo Radio** (`https://italo.live-streams.nl:8000/stream`, 320 kbps MP3, NL, sender ICY) i samme Firestore-dokument (`A6EMaQiezKwSuPs4gq31`), så rækkefølge og favoritter bevares. Logo `public/logos/fantasy-italo-radio.png` (600×600 fra TuneIn). Stadig 83 stationer; `check-streams.mjs` 83/83 OK
 - Erstatninger genbruger det gamle Firestore-dokument, så plads i rækkefølge og favoritter bevares
 - **Danske 80'er Hits** pegede på Bauers internationale "80's Hits" (`DK_HQ_RP04.aac`) → `DK_HQ_RP05.aac` (verificeret mod radioplay.dk's egne stationsdata, station-ID 188). Den frigjorte RP04-URL er tilføjet som ny station **80's Hits** (kategori 80's, Bauer station-ID 198) → 83 stationer. Bauer-streams sender intet `icy-name` — slå op i `__NEXT_DATA__` på `radioplay.dk/<kanal>` (`stationStreams`) for at finde den rigtige mount
 - **Radio 10 Top 4000 omdøbt til Radio 10 Pop** (23-09-2026) — samme dokument og stream (`TLPSTR24`), kun `name` ændret
